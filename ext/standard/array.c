@@ -1157,7 +1157,6 @@ static int php_array_walk(HashTable *target_hash, zval **userdata, int recursive
 	char  *string_key;
 	uint   string_key_len;
 	ulong  num_key;
-	HashPosition pos;
 	zend_fcall_info_cache array_walk_fci_cache = empty_fcall_info_cache;
 
 	/* Set up known arguments */
@@ -1167,10 +1166,9 @@ static int php_array_walk(HashTable *target_hash, zval **userdata, int recursive
 		(*userdata)->refcount++;
 	}
 
-	zend_hash_internal_pointer_reset_ex(target_hash, &pos);
-
 	/* Iterate through hash */
-	while (!EG(exception) && zend_hash_get_current_data_ex(target_hash, (void **)&args[0], &pos) == SUCCESS) {
+	zend_hash_internal_pointer_reset(target_hash);
+	while (!EG(exception) && zend_hash_get_current_data(target_hash, (void **)&args[0]) == SUCCESS) {
 		if (recursive && Z_TYPE_PP(args[0]) == IS_ARRAY) {
 			HashTable *thash;
 			
@@ -1193,7 +1191,7 @@ static int php_array_walk(HashTable *target_hash, zval **userdata, int recursive
 			MAKE_STD_ZVAL(key);
 
 			/* Set up the key */
-			if (zend_hash_get_current_key_ex(target_hash, &string_key, &string_key_len, &num_key, 0, &pos) == HASH_KEY_IS_LONG) {
+			if (zend_hash_get_current_key_ex(target_hash, &string_key, &string_key_len, &num_key, 0, NULL) == HASH_KEY_IS_LONG) {
 				Z_TYPE_P(key) = IS_LONG;
 				Z_LVAL_P(key) = num_key;
 			} else {
@@ -1236,7 +1234,7 @@ static int php_array_walk(HashTable *target_hash, zval **userdata, int recursive
 			zval_ptr_dtor(&key);
 			key = NULL;
 		}
-		zend_hash_move_forward_ex(target_hash, &pos);
+		zend_hash_move_forward(target_hash);
 	}
 	
 	if (userdata) {
@@ -4368,11 +4366,11 @@ PHP_FUNCTION(array_product)
 		php_error_docref(NULL TSRMLS_CC, E_WARNING, "The argument should be an array");
 		return;
 	}
-	
-	if (!zend_hash_num_elements(Z_ARRVAL_PP(input))) {
-		RETURN_LONG(0);
-	}
+
 	ZVAL_LONG(return_value, 1);
+	if (!zend_hash_num_elements(Z_ARRVAL_PP(input))) {
+		return;
+	}
 
 	for (zend_hash_internal_pointer_reset_ex(Z_ARRVAL_PP(input), &pos);
 		 zend_hash_get_current_data_ex(Z_ARRVAL_PP(input), (void **)&entry, &pos) == SUCCESS;
