@@ -28,6 +28,7 @@
 #include "php_ini.h"
 #include "ext/standard/info.h"
 #include "php_xmlwriter.h"
+#include "ext/standard/php_string.h"
 
 
 #if LIBXML_VERSION >= 20605
