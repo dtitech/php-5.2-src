@@ -1061,7 +1061,7 @@ int php_local_infile_init(void **ptr, const char *filename, void *userdata)
 	}
 
 	if (!(mysql = (MY_MYSQL *)userdata)) {
-		LOCAL_INFILE_ERROR_MSG(data->error_msg, ER(CR_UNKNOWN_ERROR));
+		LOCAL_INFILE_ERROR_MSG(data->error_msg, "Unknown MySQL error");
 		return 1;
 	}
 
@@ -1110,7 +1110,7 @@ int php_local_infile_read(void *ptr, char *buf, uint buf_len)
 		count = (int)php_stream_read(mysql->li_stream, buf, buf_len);
 
 		if (count < 0) {
-			LOCAL_INFILE_ERROR_MSG(data->error_msg, ER(2));
+			LOCAL_INFILE_ERROR_MSG(data->error_msg, "MySQL infile read failed");
 		}
 
 		return count;
@@ -1172,7 +1172,7 @@ int php_local_infile_error(void *ptr, char *error_msg, uint error_msg_len)
 		strlcpy(error_msg, data->error_msg, error_msg_len);
 		return 2000;
 	} 
-	strlcpy(error_msg, ER(CR_OUT_OF_MEMORY), error_msg_len);
+	strlcpy(error_msg, "MySQL client run out of memory", error_msg_len);
 	return CR_OUT_OF_MEMORY;
 }
 /* }}} */

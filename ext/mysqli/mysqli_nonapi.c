@@ -133,7 +133,7 @@ PHP_FUNCTION(mysqli_connect)
 	/* clear error */
 	php_mysqli_set_error(mysql_errno(mysql->mysql), (char *) mysql_error(mysql->mysql) TSRMLS_CC);
 
-	mysql->mysql->reconnect = MyG(reconnect);
+	mysql_options(mysql->mysql, MYSQL_OPT_RECONNECT, (my_bool *)&MyG(reconnect));
 
 	/* set our own local_infile handler */
 	php_set_local_infile_handler_default(mysql);
