@@ -667,6 +667,8 @@ dnl AC_CACHE_CHECK([for getaddrinfo], ac_cv_func_getaddrinfo,
 dnl [AC_TRY_LINK([#include <netdb.h>],
 dnl                 [struct addrinfo *g,h;g=&h;getaddrinfo("","",g,&g);], 
 dnl   AC_TRY_RUN([
+dnl #include <stdlib.h>
+dnl #include <string.h>
 dnl #include <netdb.h>
 dnl #include <sys/types.h>
 dnl #ifndef AF_INET
