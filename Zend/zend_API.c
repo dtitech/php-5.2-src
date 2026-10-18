@@ -849,6 +849,13 @@ ZEND_API int _array_init(zval *arg ZEND_FILE_LINE_DC)
 	return SUCCESS;
 }
 
+ZEND_API int _array_init_singleton(zval *arg ZEND_FILE_LINE_DC)
+{
+	_array_init(arg ZEND_FILE_LINE_RELAY_CC);
+	/* nTableMask == 0 marks an uninitialized table, so 2 is the smallest usable size */
+	Z_ARRVAL_P(arg)->nTableSize = 2;
+	return SUCCESS;
+}
 
 static int zend_merge_property(zval **value, int num_args, va_list args, zend_hash_key *hash_key)
 {

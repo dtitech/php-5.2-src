@@ -317,6 +317,12 @@ static int fill_buffer(multipart_buffer *self TSRMLS_DC)
 
 	self->buf_begin = self->buffer;
 
+	/* The declared Content-Length was checked against post_max_size, but the
+	 * body may be longer (or chunked) */
+	if (SG(post_max_size) > 0 && SG(read_post_bytes) > SG(post_max_size)) {
+		return 0;
+	}
+
 	/* calculate the free space in the buffer */
 	bytes_to_read = self->bufsize - self->bytes_in_buffer;
 
@@ -459,12 +465,21 @@ static int find_boundary(multipart_buffer *self, char *boundary TSRMLS_DC)
 	return 0;
 }
 
+static zend_bool php_mime_should_save_hdr(const char *name)
+{
+	return !strcasecmp(name, "Content-Disposition")
+		|| !strcasecmp(name, "Content-Type");
+}
+
+static char *php_mime_get_hdr_value(zend_llist header, char *key);
+
 /* parse headers */
 static int multipart_buffer_headers(multipart_buffer *self, zend_llist *header TSRMLS_DC)
 {
 	char *line;
 	mime_header_entry prev_entry, entry;
 	int prev_len, cur_len;
+	zend_bool skip = 0;
 
 	/* didn't find boundary, abort */
 	if (!find_boundary(self, self->boundary TSRMLS_CC)) {
@@ -486,11 +501,20 @@ static int multipart_buffer_headers(multipart_buffer *self, zend_llist *header T
 
 		if (value) {
 			*value = 0;
+
+			/* An unbounded number of headers would be kept in memory: keep
+			 * only the ones we use, and ignore duplicates */
+			skip = !php_mime_should_save_hdr(key) || php_mime_get_hdr_value(*header, key);
+			if (skip) {
+				continue;
+			}
+
 			do { value++; } while(isspace(*value));
 
 			entry.value = estrdup(value);
 			entry.key = estrdup(key);
-
+		} else if (skip) { /* continuation of an ignored header */
+			continue;
 		} else if (zend_llist_count(header)) { /* If no ':' on the line, add to previous line */
 
 			prev_len = strlen(prev_entry.value);
@@ -574,7 +598,7 @@ static char *substring_conf(char *start, int len, char quote TSRMLS_DC)
 {
 	char *result = emalloc(len + 2);
 	char *resp = result;
-	int i;
+	size_t i;
 
 	for (i = 0; i < len; ++i) {
 		if (start[i] == '\\' && (start[i + 1] == '\\' || (quote && start[i + 1] == quote))) {
@@ -638,7 +662,7 @@ look_for_quote:
 			}
 		}
 
-		res = substring_conf(str + 1, strend - str - 1, quote TSRMLS_CC);
+		res = substring_conf(str + 1, (size_t)(strend - str - 1), quote TSRMLS_CC);
 
 		if (*strend == quote) {
 			++strend;
@@ -650,7 +674,7 @@ look_for_quote:
 		while (*strend && !isspace(*strend)) {
 			++strend;
 		}
-		res = substring_conf(str, strend - str, 0 TSRMLS_CC);
+		res = substring_conf(str, (size_t)(strend - str), 0 TSRMLS_CC);
 	}
 
 	while (*strend && isspace(*strend)) {
@@ -780,11 +804,19 @@ SAPI_API SAPI_POST_HANDLER_FUNC(rfc1867_post_handler) /* {{{ */
 	void *event_extra_data = NULL;
 	int llen = 0;
 	int upload_cnt = INI_INT("max_file_uploads");
+	int body_parts_cnt = INI_INT("max_multipart_body_parts");
+	int body_parts_limit;
 
 	if (SG(post_max_size) > 0 && SG(request_info).content_length > SG(post_max_size)) {
 		sapi_module.sapi_error(E_WARNING, "POST Content-Length of %ld bytes exceeds the limit of %ld bytes", SG(request_info).content_length, SG(post_max_size));
 		return;
 	}
+
+	if (body_parts_cnt < 0) {
+		/* 5.2 has no max_input_vars: use its later default of 1000 */
+		body_parts_cnt = 1000 + upload_cnt;
+	}
+	body_parts_limit = body_parts_cnt;
 
 	/* Get the boundary */
 	boundary = strstr(content_type_dup, "boundary");
@@ -882,6 +914,11 @@ SAPI_API SAPI_POST_HANDLER_FUNC(rfc1867_post_handler) /* {{{ */
 		if ((cd = php_mime_get_hdr_value(header, "Content-Disposition"))) {
 			char *pair = NULL;
 			int end = 0;
+
+			if (--body_parts_cnt < 0) {
+				php_error_docref(NULL TSRMLS_CC, E_WARNING, "Multipart body parts limit exceeded %d. To increase the limit change max_multipart_body_parts in php.ini.", body_parts_limit);
+				goto fileupload_done;
+			}
 
 			while (isspace(*cd)) {
 				++cd;
@@ -1352,6 +1389,9 @@ filedone:
 	}
 
 fileupload_done:
+	if (SG(post_max_size) > 0 && SG(read_post_bytes) > SG(post_max_size)) {
+		sapi_module.sapi_error(E_WARNING, "Actual POST length does not match Content-Length, and exceeds %ld bytes", SG(post_max_size));
+	}
 	if (php_rfc1867_callback != NULL) {
 		multipart_event_end event_end;
 
