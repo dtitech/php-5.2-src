@@ -14,12 +14,8 @@ $white = imagecolorallocate($image, 255,255,255);
 
 $result = imagestringup($image, 1, 5, 25, 'Str', $white);
 
-ob_start();
-imagepng($image, null, 9);
-$img = ob_get_contents();
-ob_end_clean();
-
-echo md5(base64_encode($img));
+include_once dirname(__FILE__) . '/func.inc';
+test_image_equals_file(dirname(__FILE__) . '/imagestringup_basic.png', $image);
 ?>
 --EXPECT--
-7c28016adcf620b772af2a8655b87bd2
+The images are equal.

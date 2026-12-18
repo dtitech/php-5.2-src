@@ -15,13 +15,8 @@ $image = imagecreatetruecolor( 100, 100 );
 // Draw a rectangle
 imagerectangle( $image, 0, 0, 50, 50, imagecolorallocate($image, 255, 255, 255) );
 
-ob_start(); 
-imagepng( $image, null, 9 ); 
-$img = ob_get_contents(); 
-ob_end_clean();
-
-echo md5(base64_encode($img));
-
+include_once dirname(__FILE__) . '/func.inc';
+test_image_equals_file(dirname(__FILE__) . '/imagerectangle_basic.png', $image);
 ?> 
 --EXPECT-- 
-282aaecfdd50091821d63093d9bb1bb9
+The images are equal.
