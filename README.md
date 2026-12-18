@@ -16,9 +16,6 @@ blog to the most popular websites in the world.
 PHP is distributed under the [Modified BSD License](LICENSE)
 (SPDX-License-Identifier: `BSD-3-Clause`).
 
-[![Test](https://github.com/php/php-src/actions/workflows/test.yml/badge.svg)](https://github.com/php/php-src/actions/workflows/test.yml)
-[![Fuzzing Status](https://oss-fuzz-build-logs.storage.googleapis.com/badges/php.svg)](https://issues.oss-fuzz.com/issues?q=project:php)
-
 ## Documentation
 
 The PHP manual is available at [php.net/docs](https://www.php.net/docs).
