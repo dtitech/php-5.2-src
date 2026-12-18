@@ -85,9 +85,6 @@ static ZEND_FUNCTION(zend_thread_id);
 #endif
 #endif
 
-#include "zend_arg_defs.c"
-
-
 static zend_function_entry builtin_functions[] = {
 	ZEND_FE(zend_version,		NULL)
 	ZEND_FE(func_num_args,		NULL)

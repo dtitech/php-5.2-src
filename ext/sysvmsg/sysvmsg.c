@@ -39,7 +39,6 @@
 /* True global resources - no need for thread safety here */
 static int le_sysvmsg;
 
-static
 	ZEND_BEGIN_ARG_INFO(sixth_arg_force_ref, 0)
 		ZEND_ARG_PASS_INFO(0)
 		ZEND_ARG_PASS_INFO(0)
@@ -49,7 +48,6 @@ static
 		ZEND_ARG_PASS_INFO(1)
 	ZEND_END_ARG_INFO();
 
-static
 	ZEND_BEGIN_ARG_INFO(msg_receive_args_force_ref, 0)
 		ZEND_ARG_PASS_INFO(0)
 		ZEND_ARG_PASS_INFO(0)
@@ -94,9 +92,6 @@ zend_module_entry sysvmsg_module_entry = {
 
 #ifdef COMPILE_DL_SYSVMSG
 ZEND_GET_MODULE(sysvmsg)
-# ifdef PHP_WIN32
-# include "zend_arg_defs.c"
-# endif
 #endif
 
 static void sysvmsg_release(zend_rsrc_list_entry *rsrc TSRMLS_DC)

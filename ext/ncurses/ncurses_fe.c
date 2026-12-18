@@ -25,20 +25,17 @@
 #include "php_ini.h"
 #include "php_ncurses.h"
 
-static 
 	ZEND_BEGIN_ARG_INFO(firstandsecond_args_force_ref, 0)
 		ZEND_ARG_PASS_INFO(1)
 		ZEND_ARG_PASS_INFO(1)
 	ZEND_END_ARG_INFO();
 
-static
 	ZEND_BEGIN_ARG_INFO(secondandthird_args_force_ref, 0)
 		ZEND_ARG_PASS_INFO(0)
 		ZEND_ARG_PASS_INFO(1)
 		ZEND_ARG_PASS_INFO(1)
 	ZEND_END_ARG_INFO();
 
-static 
 	ZEND_BEGIN_ARG_INFO(second_thru_fourth_args_force_ref, 0)
 		ZEND_ARG_PASS_INFO(0)
 		ZEND_ARG_PASS_INFO(1)
