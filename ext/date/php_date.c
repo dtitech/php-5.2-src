@@ -1751,7 +1751,7 @@ static int date_initialize(php_date_obj *dateobj, /*const*/ char *time_str, int 
 	timelib_fill_holes(dateobj->time, now, TIMELIB_NO_CLONE);
 	timelib_update_ts(dateobj->time, tzi);
 
-	dateobj->time->have_weekday_relative = dateobj->time->have_relative = 0;
+	dateobj->time->have_relative = 0;
 
 	timelib_time_dtor(now);
 
@@ -1872,22 +1872,24 @@ PHP_FUNCTION(date_parse)
 				break;
 		}
 	}
-	if (parsed_time->have_relative || parsed_time->have_weekday_relative) {
+	if (parsed_time->have_relative) {
 		MAKE_STD_ZVAL(element);
 		array_init(element);
-	}
-	if (parsed_time->have_relative) {
 		add_assoc_long(element, "year",   parsed_time->relative.y);
 		add_assoc_long(element, "month",  parsed_time->relative.m);
 		add_assoc_long(element, "day",    parsed_time->relative.d);
 		add_assoc_long(element, "hour",   parsed_time->relative.h);
 		add_assoc_long(element, "minute", parsed_time->relative.i);
 		add_assoc_long(element, "second", parsed_time->relative.s);
-	}
-	if (parsed_time->have_weekday_relative) {
-		add_assoc_long(element, "weekday", parsed_time->relative.weekday);
-	}
-	if (parsed_time->have_relative || parsed_time->have_weekday_relative) {
+		if (parsed_time->relative.have_weekday_relative) {
+			add_assoc_long(element, "weekday", parsed_time->relative.weekday);
+		}
+		if (parsed_time->relative.have_special_relative && (parsed_time->relative.special.type == TIMELIB_SPECIAL_WEEKDAY)) {
+			add_assoc_long(element, "weekdays", parsed_time->relative.special.amount);
+		}
+		if (parsed_time->relative.first_last_day_of) {
+			add_assoc_bool(element, parsed_time->relative.first_last_day_of == 1 ? "first_day_of_month" : "last_day_of_month", 1);
+		}
 		add_assoc_zval(return_value, "relative", element);
 	}
 	timelib_time_dtor(parsed_time);
@@ -1943,12 +1945,37 @@ PHP_FUNCTION(date_modify)
 
 	memcpy(&dateobj->time->relative, &tmp_time->relative, sizeof(struct timelib_rel_time));
 	dateobj->time->have_relative = tmp_time->have_relative;
-	dateobj->time->have_weekday_relative = tmp_time->have_weekday_relative;
+
+	if (tmp_time->y != -99999) {
+		dateobj->time->y = tmp_time->y;
+	}
+	if (tmp_time->m != -99999) {
+		dateobj->time->m = tmp_time->m;
+	}
+	if (tmp_time->d != -99999) {
+		dateobj->time->d = tmp_time->d;
+	}
+
+	if (tmp_time->h != -99999) {
+		dateobj->time->h = tmp_time->h;
+		if (tmp_time->i != -99999) {
+			dateobj->time->i = tmp_time->i;
+			if (tmp_time->s != -99999) {
+				dateobj->time->s = tmp_time->s;
+			} else {
+				dateobj->time->s = 0;
+			}
+		} else {
+			dateobj->time->i = 0;
+			dateobj->time->s = 0;
+		}
+	}
 	dateobj->time->sse_uptodate = 0;
 	timelib_time_dtor(tmp_time);
 
 	timelib_update_ts(dateobj->time, NULL);
 	timelib_update_from_sse(dateobj->time);
+	dateobj->time->have_relative = 0;
 }
 /* }}} */
 
