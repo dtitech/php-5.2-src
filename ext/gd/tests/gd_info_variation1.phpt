@@ -25,16 +25,16 @@ var_dump(gd_info());
 *** Testing gd_info() : variation ***
 array(%d) {
   ["GD Version"]=>
-  string(%d) "%s"
+  string(%d) %s
   ["FreeType Support"]=>
-  bool(%s)%A
+  bool(%a
   ["T1Lib Support"]=>
   bool(%s)
   ["GIF Read Support"]=>
   bool(%s)
   ["GIF Create Support"]=>
   bool(%s)
-  ["JPG Support"]=>
+  ["JPEG Support"]=>
   bool(%s)
   ["PNG Support"]=>
   bool(%s)
@@ -43,6 +43,8 @@ array(%d) {
   ["XPM Support"]=>
   bool(%s)
   ["XBM Support"]=>
+  bool(%s)
+  ["WebP Support"]=>
   bool(%s)
   ["JIS-mapped Japanese Font Support"]=>
   bool(%s)

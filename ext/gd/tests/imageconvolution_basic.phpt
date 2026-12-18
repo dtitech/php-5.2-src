@@ -22,12 +22,8 @@ $gaussian = array(
 
 imageconvolution($image, $gaussian, 16, 0);
 
-ob_start();
-imagepng($image, null, 9);
-$img = ob_get_contents();
-ob_end_clean();
-
-echo md5(base64_encode($img));
+include_once dirname(__FILE__) . '/func.inc';
+test_image_equals_file(dirname(__FILE__) . '/imageconvolution_basic.png', $image);
 ?>
 --EXPECT--
-594576a2a2a689447ffc07eb5a73f09b
+The images are equal.

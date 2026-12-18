@@ -23,12 +23,8 @@ imagesetthickness($image, 5);
 // Draw the rectangle
 imagerectangle($image, 14, 14, 185, 85, $black);
 
-ob_start();
-imagepng($image, null, 9);
-$img = ob_get_contents();
-ob_end_clean();
-
-echo md5(base64_encode($img));
+include_once dirname(__FILE__) . '/func.inc';
+test_image_equals_file(dirname(__FILE__) . '/imagesetthickness_basic.png', $image);
 ?>
 --EXPECT--
-93c3077f1bdc372cd0b0db96db282985
+The images are equal.
