@@ -63,6 +63,20 @@ ZEND_API zend_bool instanceof_function_ex(zend_class_entry *instance_ce, zend_cl
 ZEND_API zend_bool instanceof_function(zend_class_entry *instance_ce, zend_class_entry *ce TSRMLS_DC);
 END_EXTERN_C()
 
+#if ZEND_DVAL_TO_LVAL_CAST_OK
+# define zend_dval_to_lval(d) ((long) (d))
+#else
+static zend_always_inline long zend_dval_to_lval(double d)
+{
+	/* >= as (double)LONG_MAX is outside signed range */
+	if (d >= LONG_MAX) {
+		return (long)(unsigned long) d;
+	}
+	return (long) d;
+}
+#endif
+/* }}} */
+
 #define ZEND_IS_DIGIT(c) ((c) >= '0' && (c) <= '9')
 #define ZEND_IS_XDIGIT(c) (((c) >= 'A' && (c) <= 'F') || ((c) >= 'a'  && (c) <= 'f'))
 
