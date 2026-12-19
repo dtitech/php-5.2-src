@@ -59,6 +59,8 @@ if test "$PHP_CURL" != "no"; then
     AC_MSG_RESULT([yes])
     AC_DEFINE([HAVE_CURL_SSL], [1], [Have cURL with  SSL support])
    
+    save_LIBS="$LIBS"
+    LIBS="$LIBS $CURL_LIBS"
     save_CFLAGS="$CFLAGS"
     CFLAGS="`$CURL_CONFIG --cflags`"
    
@@ -120,6 +122,7 @@ int main(int argc, char *argv[])
     ])
    
     CFLAGS="$save_CFLAGS"
+    LIBS="$save_LIBS"
   else
     AC_MSG_RESULT([no])
   fi
