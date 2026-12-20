@@ -40,6 +40,21 @@
 #define S_ISREG(mode)   (((mode) & S_IFMT) == S_IFREG)
 #endif
 
+#ifdef PHP_WIN32
+#define TRANSLATE_SLASHES_LOWER(path) \
+	{ \
+		char *tmp = path; \
+		while (*tmp) { \
+			if (*tmp == '\\') *tmp = '/'; \
+			else *tmp = tolower(*tmp); \
+				tmp++; \
+		} \
+	}
+#else
+#define TRANSLATE_SLASHES_LOWER(path)
+#endif
+
+
 typedef struct _php_extension_lists {
 	zend_llist engine;
 	zend_llist functions;
@@ -583,7 +598,7 @@ void php_ini_register_extensions(TSRMLS_D)
 
 /* {{{ cfg_get_entry
  */
-PHPAPI zval *cfg_get_entry(char *name, uint name_length)
+PHPAPI zval *cfg_get_entry(const char *name, uint name_length)
 {
 	zval *tmp;
 
@@ -597,7 +612,7 @@ PHPAPI zval *cfg_get_entry(char *name, uint name_length)
 
 /* {{{ cfg_get_long
  */
-PHPAPI int cfg_get_long(char *varname, long *result)
+PHPAPI int cfg_get_long(const char *varname, long *result)
 {
 	zval *tmp, var;
 
@@ -615,7 +630,7 @@ PHPAPI int cfg_get_long(char *varname, long *result)
 
 /* {{{ cfg_get_double
  */
-PHPAPI int cfg_get_double(char *varname, double *result)
+PHPAPI int cfg_get_double(const char *varname, double *result)
 {
 	zval *tmp, var;
 
@@ -633,7 +648,7 @@ PHPAPI int cfg_get_double(char *varname, double *result)
 
 /* {{{ cfg_get_string
  */
-PHPAPI int cfg_get_string(char *varname, char **result)
+PHPAPI int cfg_get_string(const char *varname, char **result)
 {
 	zval *tmp;
 
