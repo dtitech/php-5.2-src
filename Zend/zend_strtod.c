@@ -152,30 +152,18 @@ typedef unsigned long int uint32_t;
 #define IEEE_LITTLE_ENDIAN
 #endif
 
-#if defined(__arm__) || defined(__thumb__)
-/* ARM traditionally used big-endian words; and within those words the
-   byte ordering was big or little endian depending upon the target.
-   Modern floating-point formats are naturally ordered; in this case
-   __VFP_FP__ will be defined, even if soft-float. */
+#if defined(__arm__) && !defined(__VFP_FP__)
+/*
+ *  * Although the CPU is little endian the FP has different
+ *   * byte and word endianness. The byte order is still little endian
+ *    * but the word order is big endian.
+ *     */
+#define IEEE_BIG_ENDIAN
 #undef IEEE_LITTLE_ENDIAN
-#undef IEEE_BIG_ENDIAN
-#if defined(__VFP_FP__) || defined(__MAVERICK__)
-# ifdef __ARMEL__
-#  define IEEE_LITTLE_ENDIAN
-# else
-#  define IEEE_BIG_ENDIAN
-# endif
-#else
-# define IEEE_BIG_ENDIAN
-# ifdef __ARMEL__
-#  define IEEE_BYTES_LITTLE_ENDIAN
-# endif
-#endif
 #endif
 
 #ifdef __vax__
 #define VAX
-#undef IEEE_LITTLE_ENDIAN
 #endif
 
 #if defined(_MSC_VER)
@@ -278,7 +266,8 @@ BEGIN_EXTERN_C()
 
 #if defined(IEEE_LITTLE_ENDIAN) + defined(IEEE_BIG_ENDIAN) + defined(VAX) + \
 		    defined(IBM) != 1
-#error "Exactly one of IEEE_LITTLE_ENDIAN IEEE_BIG_ENDIAN, VAX, or IBM should be defined."
+	Exactly one of IEEE_LITTLE_ENDIAN IEEE_BIG_ENDIAN, VAX, or
+	IBM should be defined.
 #endif
 
 	typedef union {
@@ -298,7 +287,7 @@ BEGIN_EXTERN_C()
  * An alternative that might be better on some machines is
  * #define Storeinc(a,b,c) (*a++ = b << 16 | c & 0xffff)
  */
-#if defined(IEEE_LITTLE_ENDIAN) + defined(VAX) + defined(IEEE_BYTES_LITTLE_ENDIAN)
+#if defined(IEEE_LITTLE_ENDIAN) + defined(VAX) + defined(__arm__)
 #define Storeinc(a,b,c) (((unsigned short *)a)[1] = (unsigned short)b, \
 		((unsigned short *)a)[0] = (unsigned short)c, a++)
 #else
@@ -2636,7 +2625,7 @@ ZEND_API double zend_oct_strtod(const char *str, char **endptr)
 	s++;
 
 	while ((c = *s++)) {
-		if (c > '7') {
+		if (c < '0' || c > '7') {
 			/* break and return the current value if the number is not well-formed
 			 * that's what Linux strtol() does 
 			 */

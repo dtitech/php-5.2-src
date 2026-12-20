@@ -721,7 +721,7 @@ int _php_mb_ini_mbstring_internal_encoding_set(const char *new_value, uint new_v
 	}
 #endif
 #ifdef ZEND_MULTIBYTE
-	zend_multibyte_set_internal_encoding((char *)enc_name, enc_name_len TSRMLS_CC);
+	zend_multibyte_set_internal_encoding(enc_name TSRMLS_CC);
 #endif /* ZEND_MULTIBYTE */
 
 	return SUCCESS;
@@ -1161,7 +1161,7 @@ PHP_FUNCTION(mb_internal_encoding)
 #ifdef ZEND_MULTIBYTE
 			/* TODO: make independent from mbstring.encoding_translation? */
 			if (MBSTRG(encoding_translation)) {
-				zend_multibyte_set_internal_encoding(name, name_len TSRMLS_CC);
+				zend_multibyte_set_internal_encoding(name TSRMLS_CC);
 			}
 #endif /* ZEND_MULTIBYTE */
 			RETURN_TRUE;
@@ -4373,7 +4373,7 @@ MBSTRING_API int php_mb_set_zend_encoding(TSRMLS_D)
 	if (MBSTRG(encoding_translation)) {
 		/* notify internal encoding to Zend Engine */
 		name = (char*)mbfl_no_encoding2name(MBSTRG(current_internal_encoding));
-		zend_multibyte_set_internal_encoding(name, strlen(name) TSRMLS_CC);
+		zend_multibyte_set_internal_encoding(name TSRMLS_CC);
 	}
 
 	zend_multibyte_set_functions(encoding_detector, encoding_converter, encoding_oddlen TSRMLS_CC);

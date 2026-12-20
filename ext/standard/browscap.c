@@ -24,6 +24,7 @@
 #include "php_ini.h"
 #include "php_string.h"
 
+#include "zend_ini_scanner.h"
 #include "zend_globals.h"
 
 static HashTable browser_hash;
@@ -171,7 +172,7 @@ PHP_MINIT_FUNCTION(browscap)
 		}
 		fh.filename = browscap;
 		Z_TYPE(fh) = ZEND_HANDLE_FP;
-		zend_parse_ini_file(&fh, 1, (zend_ini_parser_cb_t) php_browscap_parser_cb, &browser_hash);
+		zend_parse_ini_file(&fh, 1, ZEND_INI_SCANNER_RAW, (zend_ini_parser_cb_t) php_browscap_parser_cb, &browser_hash TSRMLS_CC);
 	}
 
 	return SUCCESS;

@@ -111,11 +111,11 @@ array(1) {
   string(0) ""
 }
 
-Warning: Error parsing %sparse_ini_file.dat on line 2
+Warning: syntax error, unexpected '=' in %sparse_ini_file.dat on line 2
  in %s on line %d
 bool(false)
 
-Warning: Error parsing %sparse_ini_file.dat on line 2
+Warning: syntax error, unexpected '=' in %sparse_ini_file.dat on line 2
  in %s on line %d
 bool(false)
 array(1) {

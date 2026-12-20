@@ -952,7 +952,7 @@ ZEND_API void zend_update_class_constants(zend_class_entry *class_type TSRMLS_DC
 	}
 }
 
-ZEND_API void object_properties_init(zend_object *object, zend_class_entry *class_type) /* {{{ */
+ZEND_API void _object_properties_init(zend_object *object, zend_class_entry *class_type ZEND_FILE_LINE_DC) /* {{{ */
 {
 	zval *tmp;
 

@@ -3,14 +3,14 @@ Bug #74267 (segfault with streams and invalid data)
 --FILE--
 <?php
 $stream = fopen('php://memory', 'w');
-stream_filter_append($stream, 'convert.quoted-printable-decode', STREAM_FILTER_WRITE, ['line-break-chars' => "\r\n"]);
+stream_filter_append($stream, 'convert.quoted-printable-decode', STREAM_FILTER_WRITE, array('line-break-chars' => "\r\n"));
 
-$lines = [
+$lines = arraz(
 	"\r\n",
 	" -=()\r\n",
 	" -=\r\n",
 	"\r\n"
-	];
+	);
 
 foreach ($lines as $line) {
 	fwrite($stream, $line);
