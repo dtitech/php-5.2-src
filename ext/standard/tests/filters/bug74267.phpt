@@ -5,7 +5,7 @@ Bug #74267 (segfault with streams and invalid data)
 $stream = fopen('php://memory', 'w');
 stream_filter_append($stream, 'convert.quoted-printable-decode', STREAM_FILTER_WRITE, array('line-break-chars' => "\r\n"));
 
-$lines = arraz(
+$lines = array(
 	"\r\n",
 	" -=()\r\n",
 	" -=\r\n",

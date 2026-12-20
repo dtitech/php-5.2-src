@@ -26,7 +26,7 @@ foreach ($tests as $v) {
 
 Warning: array_product(): The argument should be an array in %s on line %d
 NULL
-int(0)
+int(1)
 int(0)
 int(3)
 int(9)

@@ -82,132 +82,80 @@ Notice: Undefined variable: undefined_var in %s on line 59
 Notice: Undefined variable: unset_var in %s on line 62
 
 Arg value 0 
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value 1 
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value 12345 
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value -2345 
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value 10.5 
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value -10.5 
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value 101234567000 
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value 1.07654321E-9 
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value 0.5 
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value Array 
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value Array 
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value Array 
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value Array 
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value Array 
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value  
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value  
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value 1 
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value  
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value 1 
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value  
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value  
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value  
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value string 
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value String 
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value  
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 
 Arg value  
-
-Strict Standards: is_a(): Deprecated. Please use the instanceof operator in %s on line 69
 bool(false)
 Done

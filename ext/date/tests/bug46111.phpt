@@ -27,7 +27,6 @@ Eire
 EST5EDT
 Etc/GMT0
 Factory
-GB
 GB-Eire
 GMT0
 Greenwich
@@ -41,14 +40,10 @@ Kwajalein
 Libya
 MST7MDT
 Navajo
-NZ
 NZ-CHAT
 Poland
 Portugal
-PRC
 PST8PDT
-ROC
-ROK
 Singapore
 Turkey
 Universal
